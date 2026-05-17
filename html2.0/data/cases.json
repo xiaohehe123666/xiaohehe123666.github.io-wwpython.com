@@ -1,0 +1,90 @@
+[
+    {
+        "id": 1,
+        "title": "Python数据可视化实战",
+        "description": "使用Matplotlib和Seaborn创建精美图表",
+        "author": "数据科学家",
+        "date": "2024-01-15",
+        "category": "Python",
+        "views": 1256,
+        "likes": 89,
+        "content": "本案例介绍如何使用Python进行数据可视化，包括折线图、柱状图、散点图等多种图表类型的实现方法。详细讲解了Matplotlib的基本用法，以及Seaborn的高级可视化技巧。通过实际案例演示如何将数据转化为直观的图表展示。"
+    },
+    {
+        "id": 2,
+        "title": "React组件封装技巧",
+        "description": "从零开始封装可复用的React组件",
+        "author": "前端工程师",
+        "date": "2024-01-14",
+        "category": "前端",
+        "views": 892,
+        "likes": 67,
+        "content": "学习如何封装高质量的React组件，包括props设计、状态管理、生命周期等关键知识点。本案例包含完整的组件封装流程，从需求分析到最终实现，帮助你掌握React组件开发的最佳实践。"
+    },
+    {
+        "id": 3,
+        "title": "机器学习入门：线性回归",
+        "description": "从理论到实践，掌握线性回归算法",
+        "author": "AI研究员",
+        "date": "2024-01-13",
+        "category": "AI",
+        "views": 2103,
+        "likes": 156,
+        "content": "详细讲解线性回归的数学原理，并使用Python实现完整的线性回归模型。包括梯度下降算法的推导和实现，以及如何评估模型性能。适合机器学习初学者入门学习。"
+    },
+    {
+        "id": 4,
+        "title": "Docker容器化部署指南",
+        "description": "将应用程序容器化，实现快速部署",
+        "author": "云计算专家",
+        "date": "2024-01-12",
+        "category": "DevOps",
+        "views": 1543,
+        "likes": 112,
+        "content": "学习Docker的核心概念，掌握Dockerfile编写和容器部署的最佳实践。本案例涵盖Docker基础命令、镜像构建、容器管理等内容，帮助你快速上手容器化技术。"
+    },
+    {
+        "id": 5,
+        "title": "算法刷题：二叉树遍历",
+        "description": "深度解析二叉树的三种遍历方式",
+        "author": "算法大神",
+        "date": "2024-01-11",
+        "category": "算法",
+        "views": 3421,
+        "likes": 234,
+        "content": "深入理解前序、中序、后序遍历的递归和迭代实现方法，附带LeetCode实战题目。通过图解和代码演示，帮助你彻底掌握二叉树遍历的核心思想和实现技巧。"
+    },
+    {
+        "id": 6,
+        "title": "Python异步编程入门",
+        "description": "使用asyncio提升程序性能",
+        "author": "全栈开发者",
+        "date": "2024-01-10",
+        "category": "Python",
+        "views": 987,
+        "likes": 78,
+        "content": "学习Python异步编程的基本概念，掌握async/await语法和协程的使用方法。通过实际案例演示异步IO的优势，以及如何在项目中应用异步编程提升性能。"
+    },
+    {
+        "id": 7,
+        "title": "Vue3组合式API详解",
+        "description": "深入理解Vue3的组合式API",
+        "author": "前端工程师",
+        "date": "2024-01-09",
+        "category": "前端",
+        "views": 1876,
+        "likes": 145,
+        "content": "详解Vue3组合式API的核心概念，包括ref、reactive、computed、watch等。通过对比Options API，帮助你理解组合式API的优势和适用场景。"
+    },
+    {
+        "id": 8,
+        "title": "深度学习入门：神经网络基础",
+        "description": "从零构建神经网络模型",
+        "author": "AI研究员",
+        "date": "2024-01-08",
+        "category": "AI",
+        "views": 2567,
+        "likes": 198,
+        "content": "介绍神经网络的基本原理，包括感知机、多层神经网络、激活函数等概念。使用PyTorch实现一个简单的神经网络，并训练模型进行图像分类任务。"
+    }
+]

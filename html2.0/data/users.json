@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "admin123",
+    "email": "admin@glowit.edu",
+    "avatar": "👨‍💻",
+    "bio": "GLOW IT 创始人",
+    "join_date": "2026-01-01"
+  }
+}

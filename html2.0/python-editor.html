@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python在线编程 - GLOW IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-run {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .btn-run:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-clear {
+            background: rgba(148, 163, 184, 0.2);
+            color: #94a3b8;
+        }
+
+        .btn-clear:hover {
+            background: rgba(148, 163, 184, 0.3);
+        }
+
+        .btn-example {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .btn-example:hover {
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* 编辑器区域 */
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .editor-header {
+            padding: 10px 20px;
+            background: rgba(30, 41, 59, 0.6);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .editor {
+            flex: 1;
+            display: flex;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .line-numbers {
+            width: 50px;
+            padding: 10px;
+            background: rgba(15, 23, 42, 0.5);
+            text-align: right;
+            color: #64748b;
+            user-select: none;
+            border-right: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .code-area {
+            flex: 1;
+            padding: 10px;
+            outline: none;
+            resize: none;
+            background: transparent;
+            color: #e2e8f0;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            white-space: pre;
+            overflow-wrap: normal;
+            overflow-x: auto;
+        }
+
+        /* 输出区域 */
+        .output-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-header {
+            padding: 10px 20px;
+            background: rgba(30, 41, 59, 0.6);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .output-area {
+            flex: 1;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .output-text {
+            color: #d1d5db;
+        }
+
+        .output-error {
+            color: #ef4444;
+        }
+
+        .output-success {
+            color: #10b981;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            padding: 10px 20px;
+            background: rgba(30, 41, 59, 0.9);
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 12px;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 示例代码选择器 */
+        .example-selector {
+            position: relative;
+        }
+
+        .example-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 5px;
+            background: #1e293b;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            padding: 5px;
+            min-width: 200px;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .example-dropdown.show {
+            display: block;
+        }
+
+        .example-item {
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .example-item:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        /* 语法高亮样式 */
+        .keyword { color: #f97316; }
+        .string { color: #22c55e; }
+        .comment { color: #64748b; font-style: italic; }
+        .number { color: #f472b6; }
+        .function { color: #3b82f6; }
+        .class { color: #eab308; }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .editor-container {
+                border-right: none;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            }
+            
+            .navbar h1 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <h1>🐍 Python在线编程</h1>
+        <a href="index.html">← 返回首页</a>
+    </div>
+
+    <!-- 工具栏 -->
+    <div class="toolbar">
+        <button class="btn btn-run" onclick="runCode()">
+            ▶️ 运行代码
+        </button>
+        <button class="btn btn-clear" onclick="clearOutput()">
+            🗑️ 清空输出
+        </button>
+        <div class="example-selector">
+            <button class="btn btn-example" onclick="toggleExamples()">
+                📋 示例代码
+            </button>
+            <div class="example-dropdown" id="exampleDropdown">
+                <div class="example-item" onclick="loadExample('hello')">Hello World</div>
+                <div class="example-item" onclick="loadExample('fibonacci')">斐波那契数列</div>
+                <div class="example-item" onclick="loadExample('prime')">质数判断</div>
+                <div class="example-item" onclick="loadExample('calculator')">简单计算器</div>
+                <div class="example-item" onclick="loadExample('list')">列表操作</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 编辑器 -->
+        <div class="editor-container">
+            <div class="editor-header">代码编辑区</div>
+            <div class="editor">
+                <div class="line-numbers" id="lineNumbers"></div>
+                <textarea class="code-area" id="codeArea" spellcheck="false" oninput="updateLineNumbers()"></textarea>
+            </div>
+        </div>
+
+        <!-- 输出区 -->
+        <div class="output-container">
+            <div class="output-header">运行结果</div>
+            <div class="output-area" id="outputArea"></div>
+        </div>
+    </div>
+
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <span>Python 3.11</span>
+        <span id="executionTime"></span>
+    </div>
+
+    <!-- Pyodide -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.0/full/pyodide.js"></script>
+
+    <script>
+        // 初始化Pyodide
+        let pyodide;
+        let outputBuffer = '';
+
+        async function initPyodide() {
+            try {
+                output('⏳ 正在加载Python运行时...', 'success');
+                pyodide = await loadPyodide({
+                    indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.0/full/"
+                });
+                output('✅ Python环境准备就绪！', 'success');
+            } catch (error) {
+                output('❌ 加载失败: ' + error.message, 'error');
+            }
+        }
+
+        // 输出内容
+        function output(text, type = 'text') {
+            const outputArea = document.getElementById('outputArea');
+            const div = document.createElement('div');
+            div.className = `output-${type}`;
+            div.textContent = text;
+            outputArea.appendChild(div);
+            outputArea.scrollTop = outputArea.scrollHeight;
+        }
+
+        // 运行代码
+        async function runCode() {
+            const code = document.getElementById('codeArea').value;
+            const outputArea = document.getElementById('outputArea');
+            const startTime = Date.now();
+
+            if (!code.trim()) {
+                output('❌ 请先输入代码', 'error');
+                return;
+            }
+
+            if (!pyodide) {
+                output('❌ Python环境尚未准备好，请稍候', 'error');
+                return;
+            }
+
+            // 清空之前的输出
+            outputArea.innerHTML = '';
+            output('▶️ 正在执行代码...', 'success');
+
+            try {
+                // 重定向stdout和stderr
+                pyodide.globals.set('print', (...args) => {
+                    const text = args.map(arg => 
+                        typeof arg === 'object' ? pyodide.pyodide_py.eval(`str(${arg.toString()})`) : String(arg)
+                    ).join(' ');
+                    output(text, 'text');
+                });
+
+                // 执行代码
+                await pyodide.runAsync(code);
+                
+                const endTime = Date.now();
+                document.getElementById('executionTime').textContent = 
+                    `执行时间: ${(endTime - startTime).toFixed(2)}ms`;
+                output('\n✅ 执行完成', 'success');
+            } catch (error) {
+                output(`\n❌ 错误: ${error.message}`, 'error');
+                document.getElementById('executionTime').textContent = '';
+            }
+        }
+
+        // 清空输出
+        function clearOutput() {
+            document.getElementById('outputArea').innerHTML = '';
+            document.getElementById('executionTime').textContent = '';
+        }
+
+        // 切换示例代码下拉菜单
+        function toggleExamples() {
+            const dropdown = document.getElementById('exampleDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // 加载示例代码
+        function loadExample(name) {
+            const examples = {
+                hello: `# Hello World示例
+print("Hello, Python!")
+print("欢迎来到GLOW IT在线编程平台")
+
+# 变量和基本输出
+name = "Python"
+version = 3.11
+print(f"{name}版本: {version}")`,
+                
+                fibonacci: `# 斐波那契数列
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+# 打印前10个斐波那契数
+print("斐波那契数列前10项:")
+for i in range(10):
+    print(fibonacci(i), end=" ")`,
+                
+                prime: `# 质数判断函数
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# 测试
+number = 29
+if is_prime(number):
+    print(f"{number} 是质数")
+else:
+    print(f"{number} 不是质数")
+
+# 找出100以内的所有质数
+print("\\n100以内的质数:")
+primes = [x for x in range(2, 101) if is_prime(x)]
+print(primes)`,
+                
+                calculator: `# 简单计算器
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "错误：除数不能为0"
+    return a / b
+
+# 测试计算器
+print("加法:", add(10, 5))
+print("减法:", subtract(10, 5))
+print("乘法:", multiply(10, 5))
+print("除法:", divide(10, 5))`,
+                
+                list: `# 列表操作示例
+fruits = ["苹果", "香蕉", "橙子", "葡萄"]
+
+print("原始列表:", fruits)
+print("列表长度:", len(fruits))
+print("第一个元素:", fruits[0])
+print("最后一个元素:", fruits[-1])
+
+# 添加元素
+fruits.append("西瓜")
+print("添加后:", fruits)
+
+# 插入元素
+fruits.insert(2, "草莓")
+print("插入后:", fruits)
+
+# 排序
+fruits.sort()
+print("排序后:", fruits)
+
+# 列表推导式
+numbers = [1, 2, 3, 4, 5]
+squares = [x**2 for x in numbers]
+print("平方列表:", squares)`
+            };
+
+            document.getElementById('codeArea').value = examples[name];
+            updateLineNumbers();
+            document.getElementById('exampleDropdown').classList.remove('show');
+        }
+
+        // 更新行号
+        function updateLineNumbers() {
+            const code = document.getElementById('codeArea').value;
+            const lines = code.split('\n');
+            const lineNumbers = document.getElementById('lineNumbers');
+            
+            lineNumbers.innerHTML = lines.map((_, i) => i + 1).join('\n');
+        }
+
+        // 点击外部关闭下拉菜单
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('exampleDropdown');
+            if (!e.target.closest('.example-selector')) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 设置默认代码
+            document.getElementById('codeArea').value = `# Python在线编程示例
+# 在此输入您的Python代码，点击"运行代码"执行
+
+# 示例：打印欢迎信息
+print("🐍 欢迎使用GLOW IT Python在线编程")
+print("=================================")
+
+# 基本数学运算
+a = 10
+b = 3
+print(f"a = {a}, b = {b}")
+print(f"a + b = {a + b}")
+print(f"a * b = {a * b}")
+print(f"a / b = {a / b}")
+
+# 循环示例
+print("\\n循环输出:")
+for i in range(1, 6):
+    print(f"  第 {i} 次迭代")`;
+            
+            updateLineNumbers();
+            initPyodide();
+        });
+    </script>
+</body>
+</html>
